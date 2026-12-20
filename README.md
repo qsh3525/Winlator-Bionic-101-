@@ -97,7 +97,7 @@ contains additions like bcn emulation for xclipse/Mali as well.
 
 *Wrapper-leegao* - found in gamenative, it is [Lee gao's bionic wrapper](https://github.com/leegao/bionic-vulkan-wrapper/releases/tag/v0.0.5r5), for mali and Xclipse GPUs, better alternative exists by now.
 
-*Wrapper-Gamenative ⭐* - found in many forks now; best wrapper for Mali and xclipse, contains new improvements by Lee gao regarding running dxvk 2.0+ and VKD3D on new Mali driver blobs. ***Not recommended for adreno users.***
+*Wrapper-Gamenative ⭐* - found in many forks now; best wrapper for Mali and xclipse, and PowerVR GPUs. ***Not recommended for adreno users.***
 
 # Graphics Drivers
 for a6xx - [Amaral turnip](https://github.com/rickamaral94/Amaral-Adreno-Tools), [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases), [MrPurple T19](https://github.com/MrPurple666/purple-turnip/releases/tag/vturnip_mrpurple-T19-toasted.adpkg)
