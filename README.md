@@ -11,7 +11,7 @@ Mainly catered to adreno gpu users. Mali and Xclipse gpu users can still benefit
 
 2. Search what engine and graphics API your game has on google
 
-3. Do not waste time on games that require hardware/kernel level anti cheat unless it can be disabled/removed.
+3. Don't waste time on games with anticheat that do NOT support Linux. 
 
 4. For GOG/game installers, use Proton x86_64 with Box64 Intermediate preset OR use [BFE](https://github.com/The412Banner/BFE/releases) and extract the game files in a fraction of the time.
 
@@ -62,7 +62,7 @@ Some of these are very important, and crucial to get some games to boot.
 
 `-d3d12` or `dx12` ; Same reason as above
 
-`-force-gfx-direct` ; Stops some crashes on unity games, and may increase perf in rare cases 
+`-force-gfx-direct` ; Switches to single threaded rendering, which may eliminate the need to use TSO in fex or equivalent box64 strongmem/weakbarrier.
 
 `--rendering-driver vulkan` ; Required for most godot games to switch to the Vulkan API, as it mostly defaults to opengl, which is kinda broken on godot games..
 
@@ -109,7 +109,7 @@ for a8xx - [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers/release
 
 > PSA. Newer Winnative turnip versions & StevenMXZ V37-Patched drivers have winnative patches for mesh shader emulation. this fixes Alan wake 2 and a few other new dx12 games that require mesh shader.
 
-> Gamehub Rutabaga turnip fixes freezing in Cyberpunk 2077 on the adreno 830.
+> Gamehub Rutabaga turnip fixes freezing to *some* extent in Cyberpunk 2077 on the adreno 830.
 
 
 # Display Renderers; 
@@ -151,7 +151,7 @@ These games are fairly simple to run, and does not need much for graphical confi
 
 - When combined with fexcore on an arm64ec container, it gives less translation overhead, and in turn, gives you more performance, however this greatly varies from a game to game basis.
 - Many more times than often, games crash with arm64ec DXVK; and it is not a game per game basis, but rather a device related issue that is not consistent;
-So try it out and decide for yourself.
+So if it works, keep using it. if it doesn't, fall back. 
 
 *Recommended for Mali and PowerVR: DXVK Sarek, or dxvk 2.7.1 stable if you have a new Mali driver blob, using wrapper-gamenative.*
 
@@ -161,7 +161,7 @@ So try it out and decide for yourself.
 - Reduces translation overhead; causes more problems than issues most of the time.
 
 > Recommended for adreno
-- Latest VKD3D stable/nightly OR 2.8 or 2.14.1 are safe fallbacks you can try.**
+- Latest VKD3D stable/nightly OR 2.8 and 2.14.1 are safe fallbacks you can try.**
 
   
 *Recommended for Mali with new driver blob: VKD3D 2.14.1*
@@ -169,7 +169,16 @@ So try it out and decide for yourself.
 **D7VK** Translates DirectX 6/7 to Vulkan.
 *How to use? Download [D7VK](https://github.com/WinterSnowfall/d7vk/releases), Copy the ddraw.dll into your game folder, and use `DXVK_HUD` to see if game is using D7VK.*
 
+## CPU CORE AFFINITY GUIDE
+One of the best ways to mitigate heat and power consumption. this guide will cover usage on snapdragon chips, and can be adapted to other chips if you do some research.
 
+**Prime core** - This is normally cpu7, on sd865 all the way over to 8 gen 3. Disable cpu7 to mitigate heating greatly, do this if your game isn't CPU bound to not experience performance degradation.
+
+The **story is different for 8 elite and above;**
+8 elite and 8eg5 have 2 prime CPU cores, so disable one (cpu7) or more (cpu6) if you are focusing on mitigating heating by a lot.
+the **upside** to having an elite chip, is that performance does not get heavily degraded when disabling these cores, as the entire CPU core cluster does not possess any efficiency cores, all of them are performance cores.
+
+**Disabling cores other than the prime core** - This is generally not recommended, as games have a higher failure rate (crashes and weird behaviour) 
 
 ## CPU Translation and emulation ⭐⭐⭐⭐⭐
 There's 2 CPU Translators, Fexcore on Proton/wine arm64ec & Box64 on Proton/wine X86_64.
