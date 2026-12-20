@@ -178,7 +178,10 @@ The **story is different for 8 elite and above;**
 8 elite and 8eg5 have 2 prime CPU cores, so disable one (cpu7) or more (cpu6) if you are focusing on mitigating heating by a lot.
 the **upside** to having an elite chip, is that performance does not get heavily degraded when disabling these cores, as the entire CPU core cluster does not possess any efficiency cores, all of them are performance cores.
 
-**Disabling cores other than the prime core** - This is generally not recommended, as games have a higher failure rate (crashes and weird behaviour) 
+**Disabling cores other than the prime core** - This is generally not recommended, as games have a higher failure rate (crashes and weird behaviour)
+
+**Sync CPU Topology** - Enabling this setting will make sure that the cores you disabled doesn't report itself to be visible to wine/the game. May be helpful in some older games for workarounds.
+
 
 ## CPU Translation and emulation ⭐⭐⭐⭐⭐
 There's 2 CPU Translators, Fexcore on Proton/wine arm64ec & Box64 on Proton/wine X86_64.
